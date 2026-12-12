@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">Zippo</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_spotlight">Reels</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Top Bar & Theme -->
+    <string name="cd_toggle_theme">Switch color theme</string>
+    <string name="cd_notifications">Activity notifications</string>
+    <string name="cd_direct_messages">Direct messages</string>
+    <string name="cd_quick_upload">Quick upload photo</string>
+    <string name="theme_system">Auto</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+
+    <!-- Feed & Stories -->
+    <string name="your_story">Your Story</string>
+    <string name="story_add_desc">Add to your story</string>
+    <string name="story_reply_hint">Send message…</string>
+    <plurals name="likes_count">
+        <item quantity="one">%1$d like</item>
+        <item quantity="other">%1$d likes</item>
+    </plurals>
+    <plurals name="view_all_comments">
+        <item quantity="one">View %1$d comment</item>
+        <item quantity="other">View all %1$d comments</item>
+    </plurals>
+    <string name="add_comment_hint">Add a comment…</string>
+    <string name="add_caption_hint">Add a caption…</string>
+    <string name="cd_add_caption">Save caption</string>
+    <string name="post_comment">Post</string>
+    <string name="cd_like_post">Like post</string>
+    <string name="cd_comment_post">Open comments</string>
+    <string name="cd_share_post">Share post</string>
+    <string name="cd_bookmark_post">Save post</string>
+    <string name="cd_more_options">Post options</string>
+    <string name="delete_post">Delete post</string>
+    <string name="copy_caption">Copy caption</string>
+    <string name="empty_feed_title">Your feed is quiet</string>
+    <string name="empty_feed_subtitle">Upload your first photo to spark the stream.</string>
+
+    <!-- Explore & Spotlight -->
+    <string name="explore_search_hint">Search creators, places, or tags…</string>
+    <string name="explore_empty">No matching shots found.</string>
+    <string name="spotlight_title">Reels</string>
+
+    <!-- Upload Studio -->
+    <string name="upload_title">New Post</string>
+    <string name="upload_story_title">New Story</string>
+    <string name="upload_pick_gallery">Gallery</string>
+    <string name="upload_take_photo">Camera</string>
+    <string name="upload_samples_title">Studio Samples</string>
+    <string name="upload_add_all_samples">Add All</string>
+    <string name="upload_caption_hint">Write a caption… #zippo</string>
+    <string name="upload_location_hint">Add location (optional)</string>
+    <string name="upload_share_cta">Share to Zippo</string>
+    <string name="upload_story_cta">Share to Story</string>
+    <string name="upload_sharing">Uploading…</string>
+    <string name="upload_success">Photo shared to your feed!</string>
+    <string name="upload_empty_prompt">Pick one or more photos from your gallery or snap a fresh shot</string>
+    <string name="upload_select_photo_btn">Choose Photos</string>
+    <string name="upload_mode_post">Post</string>
+    <string name="upload_mode_story">Story</string>
+
+    <!-- Direct Messages -->
+    <string name="dm_title">Messages</string>
+    <string name="dm_message_hint">Message…</string>
+    <string name="dm_send">Send</string>
+    <string name="dm_empty">Start a conversation with a Zippo creator.</string>
+
+    <!-- Profile & Creator -->
+    <string name="profile_posts">Posts</string>
+    <string name="profile_followers">Followers</string>
+    <string name="profile_following">Following</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_new_post">New Post</string>
+    <string name="profile_follow">Follow</string>
+    <string name="profile_following_btn">Following</string>
+    <string name="profile_message_btn">Message</string>
+    <string name="profile_tab_posts">Grid</string>
+    <string name="profile_tab_saved">Saved</string>
+    <string name="profile_tab_liked">Liked</string>
+    <string name="profile_empty_posts">No posts yet. Tap + to share your first shot.</string>
+    <string name="profile_empty_saved">Bookmark posts you love to collect them here.</string>
+    <string name="profile_empty_liked">Double-tap any photo in the feed to like it.</string>
+
+    <!-- Overlays -->
+    <string name="comments_title">Comments</string>
+    <string name="activity_title">Activity</string>
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="save_changes">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Security, Support, Help Center & Legal -->
+    <string name="cd_security_shield">Zippo Security Shield</string>
+    <string name="info_support_title">Support</string>
+    <string name="info_help_center_title">Help Center</string>
+    <string name="info_terms_title">Terms of Service</string>
+    <string name="info_privacy_title">Privacy Policy</string>
+    <string name="info_tab_support">Support</string>
+    <string name="info_tab_help">Help Center</string>
+    <string name="info_tab_terms">Terms</string>
+    <string name="info_tab_privacy">Privacy</string>
+    <string name="sign_out">Sign Out</string>
+
+    <!-- Settings & Verification Billing & 14+ Age Gate -->
+    <string name="settings_title">Settings and activity</string>
+    <string name="cd_settings_menu">Settings and activity</string>
+    <string name="profile_get_verified">Get Verified</string>
+    <string name="profile_verified_member">Verified</string>
+    <string name="verification_title">Zippo Verified</string>
+    <string name="age_gate_title">Confirm Your Age (14+)</string>
+    <string name="activity_log_title">Activity Log</string>
+    <string name="cd_activity_log">Activity log</string>
+    <string name="view_full_activity_log">Open Activity Log</string>
+</resources>

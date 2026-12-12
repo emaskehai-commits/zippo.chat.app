@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-zippo-cbebd6f2-6bca-4595-82fd-1b24f8454c90",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    }
+  }
+}

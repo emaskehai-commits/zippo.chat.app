@@ -1,0 +1,8 @@
+{
+  "name": "Remix Zippo",
+  "description": "A sleek social photo-sharing app with dark mode and seamless photo uploading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

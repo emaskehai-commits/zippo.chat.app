@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && !id.matches('.*(/|\\.\\.).*');
+    }
+
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'handle',
+          'email',
+          'bio',
+          'avatarKey',
+          'accountMode',
+          'securityVerified',
+          'ageVerified',
+          'birthYear',
+          'verifiedBadgeActive',
+          'verificationPlan',
+          'termsAccepted',
+          'termsVersion',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'handle',
+          'email',
+          'bio',
+          'avatarKey',
+          'accountMode',
+          'securityVerified',
+          'ageVerified',
+          'birthYear',
+          'verifiedBadgeActive',
+          'verificationPlan',
+          'termsAccepted',
+          'termsVersion',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.handle is string && data.handle.size() >= 1 && data.handle.size() <= 40
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.bio is string && data.bio.size() <= 240
+        && data.avatarKey is string && data.avatarKey.size() <= 500
+        && data.accountMode in ['new_user', 'returning_user']
+        && data.securityVerified is bool && data.securityVerified == true
+        && data.ageVerified is bool && data.ageVerified == true
+        && data.birthYear is int
+        && data.birthYear >= 1900
+        && (request.time.year() - data.birthYear) >= 14
+        && data.verifiedBadgeActive is bool
+        && data.verificationPlan is string && data.verificationPlan.size() >= 1 && data.verificationPlan.size() <= 64
+        && data.termsAccepted is bool && data.termsAccepted == true
+        && data.termsVersion is string && data.termsVersion.size() >= 1 && data.termsVersion.size() <= 20
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSupportTicket(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'category',
+          'subject',
+          'description',
+          'contactEmail',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'category',
+          'subject',
+          'description',
+          'contactEmail',
+          'status',
+          'createdAt'
+        ])
+        && data.userId is string && data.userId == userId
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 50
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 120
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 1500
+        && data.contactEmail is string && data.contactEmail.size() >= 3 && data.contactEmail.size() <= 160
+        && data.status in ['open', 'resolved']
+        && data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserAccount(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserAccount(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /support_tickets/{ticketId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(ticketId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isValidSupportTicket(request.resource.data, userId)
+          && request.resource.data.status == 'open';
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isValidSupportTicket(request.resource.data, userId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(ticketId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
